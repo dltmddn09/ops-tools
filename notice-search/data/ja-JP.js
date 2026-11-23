@@ -7,6 +7,14 @@
 "posts": [
 {
 "lang": "ja-JP",
+"no": 158,
+"cat": "공지사항",
+"title": "「Mac Game of the Year」ノミネート作品に選出",
+"utc": "2026-11-21T14:00:00Z",
+"body": "「紅の砂漠」が、App Store Awards 2026「 **Mac Game of the Year** 」のノミネート作品に選出されました！\n![](https://s1.pearlcdn.com/cd/brand/board/2026/11/20/dc9f27d7d5a20261120071144124.png)\nMacでも「紅の砂漠」をプレイしてくださっている灰色たてがみの皆さまに、心より感謝申し上げます。\n受賞作品は、まもなく発表される予定です。"
+},
+{
+"lang": "ja-JP",
 "no": 161,
 "cat": "업데이트",
 "title": "パッチノート Ver. 2.05.01 (全プラットフォーム向け緊急修正)",

@@ -7,6 +7,14 @@
 "posts": [
 {
 "lang": "de-DE",
+"no": 158,
+"cat": "공지사항",
+"title": "Crimson Desert wurde als Mac-Spiel des Jahres nominiert!",
+"utc": "2026-11-21T14:00:00Z",
+"body": "Wir freuen uns, euch mitteilen zu können, dass Crimson Desert bei den App Store Awards 2026 in der Kategorie „**Mac-Spiel des Jahres**“ nominiert wurde!\n![](https://s1.pearlcdn.com/cd/brand/board/2026/11/20/dc9f27d7d5a20261120071144124.png)\nVielen Dank, Graumähnen, dass ihr uns auch auf dem Mac auf dieser Reise durch Pywel begleitet habt.\nDie Gewinner werden in Kürze bekannt gegeben."
+},
+{
+"lang": "de-DE",
 "no": 161,
 "cat": "업데이트",
 "title": "Patch-Notizen Version 2.05.01 (Hotfix für alle Plattformen)",

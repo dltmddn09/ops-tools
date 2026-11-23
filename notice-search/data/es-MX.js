@@ -7,6 +7,14 @@
 "posts": [
 {
 "lang": "es-MX",
+"no": 158,
+"cat": "공지사항",
+"title": "¡Crimson Desert ha sido nominado a Juego del Año para Mac!",
+"utc": "2026-11-21T14:00:00Z",
+"body": "¡Nos alegra anunciar que Crimson Desert ha sido nominado a **Juego del Año para Mac** en los App Store Awards 2026!\n![](https://s1.pearlcdn.com/cd/brand/board/2026/11/20/dc9f27d7d5a20261120071144124.png)\nGracias, Melenas Grises, por su apoyo y por acompañarnos en esta aventura en Mac.\nLos ganadores se anunciarán próximamente."
+},
+{
+"lang": "es-MX",
 "no": 161,
 "cat": "업데이트",
 "title": "Notas del Parche Versión 2.05.01 (Hotfix para todas las plataformas)",

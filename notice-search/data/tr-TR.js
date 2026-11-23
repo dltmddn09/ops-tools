@@ -7,6 +7,14 @@
 "posts": [
 {
 "lang": "tr-TR",
+"no": 158,
+"cat": "공지사항",
+"title": "Crimson Desert, Yılın Mac Oyunu Ödülüne Aday Gösterildi!",
+"utc": "2026-11-21T14:00:00Z",
+"body": "Crimson Desert'in App Store Awards 2026'da **Yılın Mac Oyunu** ödülüne aday gösterildiğini duyurmaktan mutluluk duyuyoruz!\n![](https://s1.pearlcdn.com/cd/brand/board/2026/11/20/dc9f27d7d5a20261120071144124.png)\nDesteğiniz ve Mac'teki bu yolculukta bize eşlik ettiğiniz için teşekkürler, Gri Yeleliler!\nKazananlar yakında açıklanacak."
+},
+{
+"lang": "tr-TR",
 "no": 161,
 "cat": "업데이트",
 "title": "Yama Notları - Versiyon 2.05.01 (Bütün Platformlar Hotfix)",
