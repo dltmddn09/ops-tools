@@ -10,7 +10,7 @@ claude.ai 세션(2026-12-04)에서 진행한 작업을 Claude Code로 이어받�
 | 런처 (Toolkit) | `dltmddn09/launcher` `main` | 완료·배포됨. 네온 점등 제목, 카드 hover 빛 |
 | 헤이박스 판매량 계산기 | `dltmddn09/ops-tools` `main` | 완료·배포됨(12-04 Claude Code에서 좌우 2단·글자 굵기·보조 버튼 보강 후 반영) |
 | 패치노트 변환기 | ops-tools `patchnote-converter/` | 미착수 |
-| 공지 검색 | ops-tools `notice-search/` | 미착수 |
+| 공지 검색 | ops-tools `notice-search/` | 완료·배포됨(12-04) |
 | 다국어 SRT 생성기 | ops-tools `srt-generator/` | 미착수 |
 | 코드 발급 품의서 체크 | ops-tools `code-request-check/` | 미착수 |
 | DLC 가격 조사 | ops-tools `dlc-pricing-research/` | 미착수 (런처에 없음) |
