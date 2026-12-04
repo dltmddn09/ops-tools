@@ -9,3 +9,8 @@
   1. `ops-tools` 서브모듈 안에서 변경사항 커밋 + `origin main` 푸시
   2. 상위 `claude-work` 레포로 이동해 서브모듈 포인터 변경분만 커밋 + `origin master` 푸시 (다른 무관한 변경사항과 섞어서 커밋하지 말 것)
 - 1단계만 하고 2단계를 빠뜨리면, 상위 레포 기준으로는 여전히 예전 커밋을 가리키고 있어 실질적으로 반영되지 않은 것과 같음.
+
+## 디자인 규칙
+
+- 모든 도구 페이지는 [DESIGN.md](DESIGN.md)의 Toolkit Dark 디자인 시스템을 따른다. 기준 구현은 `heybox-calculator/index.html`.
+- 진행 중인 디자인 적용 작업의 현황과 다음 할 일은 [HANDOVER.md](HANDOVER.md) 참고.

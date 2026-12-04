@@ -3,266 +3,326 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>판매량 확인 툴</title>
+<title>헤이박스 판매량 계산기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  @property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+  :root {
+    --canvas: #05060f;
+    --tile: rgba(186,214,247,0.025);
+    --tile-hi: rgba(186,214,247,0.06);
+    --line: rgba(186,207,247,0.10);
+    --line-hi: rgba(186,207,247,0.22);
+    --rim: rgba(220,232,255,0.10);
+    --frost: #98c0ef;
+    --frost-hi: #d8ecf8;
+    --ice: #d1e4fa;
+    --glint: #c2ccff;
+    --text: #c7d3ea;
+    --body: #9da7ba;
+    --muted: #81899b;
+    --warn: #f0a8bd;
+    color-scheme: dark;
+  }
+
   body {
-    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-    background: #f5f4f0;
-    color: #1a1a1a;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    background: var(--canvas);
+    color: var(--text);
     min-height: 100vh;
-    padding: 2rem 1rem;
+    padding: 0 16px;
+    -webkit-font-smoothing: antialiased;
   }
-  .container {
-    max-width: 680px;
-    margin: 0 auto;
+
+  /* 배경: 위쪽의 푸른 빛과 점 격자 */
+  .sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .sky::before {
+    content: '';
+    position: absolute; left: 50%; top: -40vh;
+    width: 110vw; height: 80vh;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(120,160,230,0.16), rgba(80,110,200,0.05) 55%, transparent 75%);
+    animation: breathe 9s ease-in-out infinite alternate;
   }
+  @keyframes breathe { from { opacity: .6; } to { opacity: 1; } }
+  .sky::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(186,214,247,0.09) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 10%, #000 20%, transparent 80%);
+    mask-image: radial-gradient(ellipse 70% 55% at 50% 10%, #000 20%, transparent 80%);
+  }
+
+  .container { max-width: 700px; margin: 0 auto; padding: 40px 0 64px; }
+
+  /* 처음 열릴 때 위에서부터 차례로 떠오른다 */
+  .rise { opacity: 0; transform: translateY(10px); filter: blur(4px); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i, 0) * 70ms + 60ms); }
+  @keyframes rise { to { opacity: 1; transform: none; filter: none; } }
+
+  .back {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    transition: color .2s, gap .2s;
+  }
+  .back:hover { color: var(--ice); gap: 9px; }
+
+  .eyebrow { display: flex; align-items: center; gap: 10px; margin-top: 28px; font-size: 13px; color: var(--muted); }
+  .eyebrow::before { content: ''; width: 18px; height: 1px; background: var(--frost); opacity: .7; }
+  /* 제목: 글자마다 네온처럼 깜빡이며 켜진다 (런처 Toolkit 제목과 같은 효과) */
   h1 {
-    font-size: 20px;
-    font-weight: 600;
-    margin-bottom: 0.25rem;
-    color: #1a1a1a;
-  }
-  .subtitle {
-    font-size: 13px;
-    color: #888;
-    margin-bottom: 2rem;
-  }
-  .card {
-    background: #fff;
-    border-radius: 14px;
-    padding: 1.25rem 1.5rem;
-    margin-bottom: 1rem;
-    border: 1px solid #e8e6e0;
-  }
-  .label {
-    font-size: 12px;
-    font-weight: 600;
-    color: #888;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 8px;
-  }
-  input[type="date"] {
-    width: 100%;
-    padding: 10px 12px;
-    font-size: 15px;
-    border: 1px solid #e0ddd6;
-    border-radius: 8px;
-    background: #fafaf8;
-    color: #1a1a1a;
-    outline: none;
-    font-family: inherit;
-  }
-  input[type="date"]:focus {
-    border-color: #b0a890;
-    background: #fff;
-  }
-  .date-row {
-    display: flex;
-    align-items: stretch;
-    gap: 8px;
-  }
-  .date-row input[type="date"] {
-    flex: 1;
-    min-width: 0;
-  }
-  .date-step {
-    flex: 0 0 44px;
-    font-size: 16px;
-    font-family: inherit;
-    border: 1px solid #e0ddd6;
-    border-radius: 8px;
-    background: #fff;
-    color: #1a1a1a;
-    cursor: pointer;
-    user-select: none;
-    transition: background 0.15s;
-  }
-  .date-step:hover { background: #f5f4f0; }
-  .date-step:active { background: #e8e6e0; }
-  textarea {
-    width: 100%;
-    min-height: 140px;
-    padding: 10px 12px;
-    font-size: 13px;
-    font-family: 'Courier New', monospace;
-    border: 1px solid #e0ddd6;
-    border-radius: 8px;
-    background: #fafaf8;
-    color: #1a1a1a;
-    resize: vertical;
-    outline: none;
-    line-height: 1.5;
-  }
-  textarea:focus {
-    border-color: #b0a890;
-    background: #fff;
-  }
-  textarea::placeholder {
-    color: #bbb;
-    font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
-    font-size: 13px;
-  }
-  .hint {
-    font-size: 12px;
-    color: #aaa;
-    margin-top: 6px;
-  }
-  .btn {
-    width: 100%;
-    padding: 13px;
-    font-size: 15px;
-    font-weight: 600;
-    font-family: inherit;
-    background: #1a1a1a;
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: background 0.15s;
-    margin-top: 4px;
-  }
-  .btn:hover { background: #333; }
-  .btn:active { background: #000; }
-  .error {
-    font-size: 13px;
-    color: #c0392b;
-    margin-top: 10px;
-    display: none;
-  }
-  .results {
-    display: none;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 1.5rem;
-  }
-  .result-card {
-    background: #fff;
-    border: 1px solid #e8e6e0;
-    border-radius: 14px;
-    padding: 1.25rem;
-  }
-  .result-card .r-title {
-    font-size: 12px;
-    font-weight: 600;
-    color: #888;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 4px;
-  }
-  .result-card .r-date {
-    font-size: 12px;
-    color: #bbb;
-    margin-bottom: 16px;
-  }
-  .r-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 0;
-    border-bottom: 1px solid #f0ede8;
-  }
-  .r-row:last-of-type { border-bottom: none; }
-  .r-pkg {
-    font-size: 14px;
-    color: #555;
-  }
-  .r-count {
-    font-size: 24px;
-    font-weight: 600;
-    color: #1a1a1a;
-  }
-  .r-dlc .r-pkg { color: #999; }
-  .r-total {
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid #e8e6e0;
-    text-align: right;
-    font-size: 13px;
-    color: #888;
-  }
-  .r-total span {
-    font-weight: 600;
-    color: #1a1a1a;
-    font-size: 15px;
-  }
-  .copy-btn {
-    width: 100%;
-    margin-top: 12px;
-    padding: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    font-family: inherit;
-    background: #fff;
-    color: #1a1a1a;
-    border: 1px solid #e0ddd6;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  .copy-btn:hover { background: #f5f4f0; }
-  .check {
-    display: none;
-    margin-top: 12px;
-  }
-  .check-summary {
-    font-size: 13px;
-    color: #555;
-    line-height: 1.7;
-    white-space: pre-line;
-  }
-  .check-warnings {
-    list-style: none;
-    margin-top: 6px;
-    font-size: 13px;
-    color: #c0392b;
-    line-height: 1.7;
-  }
-  .check-table {
-    width: 100%;
-    margin-top: 12px;
-    border-collapse: collapse;
-    font-size: 12px;
-  }
-  .check-table th, .check-table td {
-    padding: 6px 0;
-    border-bottom: 1px solid #f0ede8;
-    text-align: left;
-    vertical-align: top;
-  }
-  .check-table th { color: #888; font-weight: 600; }
-  .check-table td:first-child { word-break: break-all; padding-right: 12px; }
-  .check-table th:nth-child(n+2), .check-table td:nth-child(n+2) {
+    position: relative;
+    margin-top: 8px;
+    font-size: 34px; line-height: 1.25; font-weight: 700; letter-spacing: -0.03em;
     white-space: nowrap;
-    text-align: right;
-    padding-left: 12px;
   }
-  .check-table .is-unknown td { color: #c0392b; }
+  h1 .ch { display: inline-block; color: var(--c, var(--frost-hi)); opacity: 0.05; }
+  h1.lit .ch { animation: ignite .9s linear var(--d, 0s) forwards; }
+  @keyframes ignite {
+    0%   { opacity: .05; filter: blur(3px); text-shadow: none; }
+    8%   { opacity: .85; filter: blur(1px); text-shadow: 0 0 16px var(--c); }
+    13%  { opacity: .12; filter: blur(2px); text-shadow: none; }
+    22%  { opacity: .75; filter: blur(.5px); text-shadow: 0 0 14px var(--c); }
+    27%  { opacity: .2;  filter: blur(1.5px); text-shadow: none; }
+    42%  { opacity: 1;   filter: blur(0); text-shadow: 0 0 5px #fff, 0 0 22px var(--c), 0 0 44px rgba(120,160,230,.55); }
+    100% { opacity: 1;   filter: blur(0); text-shadow: 0 0 8px rgba(152,192,239,.4), 0 0 26px rgba(120,160,230,.2); }
+  }
+  /* 켜진 뒤 빛줄기가 천천히 훑고 지나간다 */
+  h1::after {
+    content: attr(data-text);
+    position: absolute; inset: 0;
+    background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.95) 50%, transparent 65%);
+    background-size: 300% 100%;
+    background-position: 150% 0;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    pointer-events: none;
+    opacity: 0;
+  }
+  h1.on::after { opacity: 1; animation: sweep 6s ease-in-out .8s infinite; }
+  @keyframes sweep { 0% { background-position: 150% 0; } 45%, 100% { background-position: -50% 0; } }
+  .subtitle { margin: 8px 0 28px; font-size: 14px; line-height: 1.6; color: var(--body); }
+
+  /* 패널 */
+  .card {
+    position: relative;
+    background: var(--tile);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: inset 0 1px 0 var(--rim);
+    padding: 20px 22px;
+    margin-bottom: 12px;
+  }
+  .label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .label::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--frost); box-shadow: 0 0 8px var(--frost); }
+
+  /* 입력칸: 포커스하면 테두리를 빛이 돈다 */
+  .field-box { position: relative; border-radius: 12px; flex: 1; min-width: 0; }
+  .field-box::after {
+    content: '';
+    position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: conic-gradient(from var(--a), transparent 0 62%, rgba(194,204,255,0.15) 72%, var(--glint) 86%, transparent 94%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0; transition: opacity .3s;
+    pointer-events: none;
+    animation: spin 3.2s linear infinite;
+  }
+  @keyframes spin { to { --a: 360deg; } }
+  .field-box:focus-within::after { opacity: 1; }
+
+  input[type="date"], textarea {
+    display: block;
+    width: 100%;
+    font-family: inherit;
+    color: var(--ice);
+    background: rgba(5,6,15,0.55);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color .25s, background .25s;
+  }
+  input[type="date"] { height: 46px; padding: 0 14px; font-size: 15px; font-variant-numeric: tabular-nums; }
+  input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.8) sepia(0.3) hue-rotate(180deg); opacity: .7; cursor: pointer; }
+  textarea {
+    min-height: 150px;
+    padding: 12px 14px;
+    font-size: 13px; line-height: 1.6;
+    font-family: 'SFMono-Regular', Consolas, 'Courier New', monospace;
+    resize: vertical;
+  }
+  input[type="date"]:focus, textarea:focus { border-color: transparent; background: rgba(5,6,15,0.75); }
+  textarea::placeholder { color: var(--muted); font-family: inherit; }
+
+  .date-row { display: flex; align-items: stretch; gap: 8px; }
+  .date-step {
+    flex: 0 0 46px;
+    font-size: 16px; font-family: inherit;
+    color: var(--text);
+    background: var(--tile);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: inset 0 1px 0 var(--rim);
+    cursor: pointer; user-select: none;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .date-step:hover { background: var(--tile-hi); border-color: var(--line-hi); color: var(--ice); }
+  .date-step:active { transform: translateY(1px); }
+
+  .hint { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+
+  /* 버튼 */
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 8px; }
+  .link-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    height: 46px;
+    font-size: 14px; color: var(--text); text-decoration: none;
+    background: var(--tile);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 0 var(--rim);
+    transition: background .2s, border-color .2s, color .2s, gap .2s;
+  }
+  .link-btn:hover { background: var(--tile-hi); border-color: var(--line-hi); color: var(--ice); gap: 11px; }
+  .link-btn span { color: var(--muted); }
+
+  .btn {
+    position: relative;
+    width: 100%; height: 50px;
+    font-size: 15px; font-weight: 600; font-family: inherit;
+    color: #0b1020;
+    background: linear-gradient(180deg, #e3efff, #a9c8f0);
+    border: none; border-radius: 999px;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.25) inset, 0 8px 30px rgba(120,160,230,0.25);
+    cursor: pointer;
+    overflow: hidden;
+    transition: box-shadow .25s, transform .15s;
+  }
+  .btn::after {
+    content: '';
+    position: absolute; top: 0; bottom: 0; width: 40%; left: -50%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.6), transparent);
+    transition: left .6s ease;
+  }
+  .btn:hover { box-shadow: 0 0 0 1px rgba(255,255,255,0.35) inset, 0 10px 40px rgba(120,160,230,0.4); }
+  .btn:hover::after { left: 110%; }
+  .btn:active { transform: translateY(1px); }
+
+  .error {
+    display: none;
+    margin-top: 12px; padding: 12px 14px;
+    font-size: 13px; line-height: 1.6; color: var(--warn);
+    background: rgba(240,168,189,0.06);
+    border: 1px solid rgba(240,168,189,0.2);
+    border-radius: 12px;
+  }
+
+  /* 결과 */
+  .results { display: none; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+  .result-card {
+    position: relative;
+    background: var(--tile);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: inset 0 1px 0 var(--rim);
+    padding: 20px 20px 16px;
+    overflow: hidden;
+    animation: pop .6s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .result-card:nth-child(2) { animation-delay: .08s; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px); } }
+  .result-card::before {
+    content: '';
+    position: absolute; left: 0; right: 0; top: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--frost), transparent);
+    opacity: .6;
+  }
+  .r-title { font-size: 14px; font-weight: 600; color: var(--ice); }
+  .r-date { font-size: 12px; color: var(--muted); margin: 4px 0 14px; font-variant-numeric: tabular-nums; }
+  .r-row { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px dashed rgba(186,207,247,0.08); }
+  .r-row:last-of-type { border-bottom: none; }
+  .r-pkg { font-size: 14px; color: var(--body); }
+  .r-count {
+    font-size: 28px; font-weight: 600; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+    text-shadow: 0 0 18px rgba(152,192,239,0.45);
+  }
+  .r-dlc .r-pkg { color: var(--muted); }
+  .r-dlc .r-count { font-size: 22px; color: var(--text); text-shadow: none; }
+  .r-total {
+    margin-top: 10px; padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 13px; color: var(--muted);
+  }
+  .r-total span { font-size: 17px; font-weight: 600; color: var(--frost-hi); font-variant-numeric: tabular-nums; }
+  .copy-btn {
+    width: 100%; height: 38px; margin-top: 14px;
+    font-size: 13px; font-family: inherit;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .copy-btn:hover { background: var(--tile-hi); border-color: var(--line-hi); color: var(--ice); }
+  .copy-btn.done { border-color: rgba(143,220,200,0.5); color: #8fdcc8; }
+
+  /* 집계 확인 */
+  .check { display: none; margin-top: 12px; animation: pop .6s cubic-bezier(.2,.7,.2,1) .15s both; }
+  .check-summary { font-size: 13px; color: var(--body); line-height: 1.7; white-space: pre-line; font-variant-numeric: tabular-nums; }
+  .check-warnings { list-style: none; margin-top: 8px; font-size: 13px; color: var(--warn); line-height: 1.7; }
+  .check-warnings li::before { content: '! '; font-weight: 700; }
+  .check-table { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: 12px; }
+  .check-table th, .check-table td { padding: 8px 0; border-bottom: 1px solid rgba(186,207,247,0.07); text-align: left; vertical-align: top; }
+  .check-table th { color: var(--muted); font-weight: 500; }
+  .check-table td { color: var(--text); }
+  .check-table td:first-child { word-break: break-all; padding-right: 12px; }
+  .check-table th:nth-child(n+2), .check-table td:nth-child(n+2) { white-space: nowrap; text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }
+  .check-table .is-unknown td { color: var(--warn); }
+
+  @media (max-width: 560px) {
+    .container { padding-top: 28px; }
+    h1 { font-size: 28px; }
+    .results, .links { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"></div>
 <div class="container">
-  <h1>판매량 확인 툴</h1>
-  <p class="subtitle">C열(패키지명) · F열(판매일시) 기준으로 자동 집계합니다</p>
+  <a class="back rise" style="--i:0" href="https://dltmddn09.github.io/launcher/">← Toolkit</a>
+  <p class="eyebrow rise" style="--i:1">Heybox</p>
+  <h1 id="title">헤이박스 판매량 계산기</h1>
+  <p class="subtitle rise" style="--i:3">C열(패키지명)과 F열(판매일시)을 기준으로 자동 집계합니다.</p>
 
-  <div class="card">
+  <div class="card rise" style="--i:4">
     <p class="label">조회 기준일 (오늘 날짜)</p>
     <div class="date-row">
       <button type="button" class="date-step" onclick="shiftDate(-1)" aria-label="하루 전" title="하루 전">&lt;</button>
-      <input type="date" id="refDate" />
+      <div class="field-box"><input type="date" id="refDate" /></div>
       <button type="button" class="date-step" onclick="shiftDate(1)" aria-label="하루 후" title="하루 후">&gt;</button>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card rise" style="--i:5">
     <p class="label">엑셀 데이터 붙여넣기</p>
-    <textarea id="pasteArea" placeholder="엑셀에서 전체 선택(Ctrl+A) 후 복사(Ctrl+C)하여 여기에 붙여넣기(Ctrl+V)"></textarea>
-    <p class="hint">헤더 행 포함해도 자동으로 제외됩니다 · 데이터는 탭으로 구분된 형식이면 됩니다</p>
+    <div class="field-box"><textarea id="pasteArea" placeholder="엑셀에서 전체 선택(Ctrl+A) 후 복사(Ctrl+C)하여 여기에 붙여넣기(Ctrl+V)"></textarea></div>
+    <p class="hint">헤더 행을 포함해도 자동으로 제외됩니다. 탭으로 구분된 형식이면 됩니다.</p>
   </div>
 
-  <a href="https://xiaoheihe.cn/login" target="_blank" rel="noopener" style="display:block; width:100%; padding:13px; font-size:15px; font-weight:600; font-family:inherit; background:#fff; color:#1a1a1a; border:1px solid #e0ddd6; border-radius:10px; cursor:pointer; text-align:center; text-decoration:none; margin-bottom:10px;">헤이박스 판매량 확인</a>
-  <a href="https://pearlabyss365.sharepoint.com/:w:/s/NewProjectManagement/IQCD_7rSOMXuTbMjtURsD_BtAe8Ri6-CZtYX28gU9rW3V7w?e=Hgg9IZ" target="_blank" rel="noopener" style="display:block; width:100%; padding:13px; font-size:15px; font-weight:600; font-family:inherit; background:#fff; color:#1a1a1a; border:1px solid #e0ddd6; border-radius:10px; cursor:pointer; text-align:center; text-decoration:none; margin-bottom:10px;">헤이박스 매출 업데이트 가이드</a>
-  <button class="btn" onclick="run(false)">판매량 추출하기</button>
+  <div class="links rise" style="--i:6">
+    <a class="link-btn" href="https://xiaoheihe.cn/login" target="_blank" rel="noopener">헤이박스 판매량 확인 <span>↗</span></a>
+    <a class="link-btn" href="https://pearlabyss365.sharepoint.com/:w:/s/NewProjectManagement/IQCD_7rSOMXuTbMjtURsD_BtAe8Ri6-CZtYX28gU9rW3V7w?e=Hgg9IZ" target="_blank" rel="noopener">매출 업데이트 가이드 <span>↗</span></a>
+  </div>
+  <div class="rise" style="--i:7"><button class="btn" onclick="run(false)">판매량 추출하기</button></div>
   <p class="error" id="errMsg"></p>
 
   <div class="results" id="results">
@@ -272,7 +332,7 @@
       <div class="r-row"><span class="r-pkg">스탠다드</span><span class="r-count" id="prevStd">0</span></div>
       <div class="r-row"><span class="r-pkg">디럭스</span><span class="r-count" id="prevDlx">0</span></div>
       <div class="r-row r-dlc"><span class="r-pkg">DLC</span><span class="r-count" id="prevDlc">0</span></div>
-      <div class="r-total">본편 합계 <span id="prevTotal">0</span>건</div>
+      <div class="r-total">본편 합계 <span id="prevTotal">0</span></div>
       <button type="button" class="copy-btn" onclick="copyResult(this, 'prev')">복사</button>
     </div>
     <div class="result-card">
@@ -281,7 +341,7 @@
       <div class="r-row"><span class="r-pkg">스탠다드</span><span class="r-count" id="todayStd">0</span></div>
       <div class="r-row"><span class="r-pkg">디럭스</span><span class="r-count" id="todayDlx">0</span></div>
       <div class="r-row r-dlc"><span class="r-pkg">DLC</span><span class="r-count" id="todayDlc">0</span></div>
-      <div class="r-total">본편 합계 <span id="todayTotal">0</span>건</div>
+      <div class="r-total">본편 합계 <span id="todayTotal">0</span></div>
       <button type="button" class="copy-btn" onclick="copyResult(this, 'today')">복사</button>
     </div>
   </div>
@@ -298,6 +358,29 @@
 </div>
 
 <script>
+  // 제목: 글자를 하나씩 나눠 가운데부터 바깥쪽으로 네온처럼 켠다
+  (function ignite() {
+    const h1 = document.getElementById('title');
+    const text = h1.textContent.trim();
+    const chars = [...text];
+    const mid = (chars.length - 1) / 2;
+    const tint = k => {
+      const w = Math.max(0, 1 - Math.abs(k - 0.45) * 2.2);
+      const mix = (a, b) => Math.round(a + (b - a) * w);
+      return `rgb(${mix(152, 255)},${mix(192, 255)},${mix(239, 255)})`;
+    };
+    let last = 0;
+    h1.dataset.text = text;
+    h1.setAttribute('aria-label', text);
+    h1.innerHTML = chars.map((ch, i) => {
+      const d = 200 + Math.abs(i - mid) * 55 + Math.random() * 120;
+      last = Math.max(last, d);
+      return `<span class="ch" aria-hidden="true" style="--c:${tint(i / Math.max(1, chars.length - 1))};--d:${(d / 1000).toFixed(2)}s">${ch === ' ' ? '&nbsp;' : ch}</span>`;
+    }).join('');
+    requestAnimationFrame(() => h1.classList.add('lit'));
+    setTimeout(() => h1.classList.add('on'), last + 900);
+  })();
+
   const dateInput = document.getElementById('refDate');
   function formatDate(d) {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -320,6 +403,21 @@
   const pasteArea = document.getElementById('pasteArea');
   pasteArea.addEventListener('input', () => run(true));
   dateInput.addEventListener('input', () => run(true));
+
+  // 숫자가 0부터 올라가며 표시된다. 복사는 data-v에 둔 최종값을 쓴다
+  function setCount(id, n) {
+    const el = document.getElementById(id);
+    el.dataset.v = n;
+    const from = 0, dur = 550, t0 = performance.now();
+    cancelAnimationFrame(el._raf);
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (n - from) * e);
+      if (k < 1) el._raf = requestAnimationFrame(step);
+    };
+    el._raf = requestAnimationFrame(step);
+  }
 
   // auto: 자동 갱신 호출. 아직 데이터가 없으면 안내 문구 없이 결과만 숨긴다
   function run(auto) {
@@ -409,16 +507,16 @@
     }
 
     document.getElementById('prevDateLabel').textContent = prevStr;
-    document.getElementById('prevStd').textContent = prevStd;
-    document.getElementById('prevDlx').textContent = prevDlx;
-    document.getElementById('prevDlc').textContent = prevDlc;
-    document.getElementById('prevTotal').textContent = prevStd + prevDlx;
+    setCount('prevStd', prevStd);
+    setCount('prevDlx', prevDlx);
+    setCount('prevDlc', prevDlc);
+    setCount('prevTotal', prevStd + prevDlx);
 
     document.getElementById('todayDateLabel').textContent = `${todayStr}  00:00 ~ 13:59 (CST)`;
-    document.getElementById('todayStd').textContent = todayStd;
-    document.getElementById('todayDlx').textContent = todayDlx;
-    document.getElementById('todayDlc').textContent = todayDlc;
-    document.getElementById('todayTotal').textContent = todayStd + todayDlx;
+    setCount('todayStd', todayStd);
+    setCount('todayDlx', todayDlx);
+    setCount('todayDlc', todayDlc);
+    setCount('todayTotal', todayStd + todayDlx);
 
     document.getElementById('results').style.display = 'grid';
   }
@@ -456,7 +554,7 @@
 
   // 결과 카드의 수치를 텍스트로 복사
   async function copyResult(btn, key) {
-    const val = id => document.getElementById(key + id).textContent;
+    const val = id => { const el = document.getElementById(key + id); return el.dataset.v ?? el.textContent; };
     const title = key === 'prev' ? '전날 판매량' : '당일 오후 3시(KST) 기준';
     const date = key === 'prev' ? val('DateLabel') : val('DateLabel').substring(0, 10);
     const text = [
@@ -479,7 +577,8 @@
       area.remove();
     }
     btn.textContent = ok ? '복사됨' : '복사 실패';
-    setTimeout(() => { btn.textContent = '복사'; }, 1500);
+    btn.classList.toggle('done', ok);
+    setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('done'); }, 1500);
   }
 </script>
 </body>
