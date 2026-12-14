@@ -7,6 +7,22 @@
 "posts": [
 {
 "lang": "en-US",
+"no": 168,
+"cat": "업데이트",
+"title": "Patch Notes Version 2.07.01 (All Platforms Hotfix)",
+"utc": "2026-12-11T08:40:00Z",
+"body": "Fellow Greymanes,\nHere are the fixes and improvements that have been added this patch.\n\n## Update Schedule\n\nThe patch is rolling out across all platforms.\nPlease refer to the Update section below to see the state of the patch for each platform.\n\n### Update\n\nSteam (PC): Patch available now\nSteam (Mac): Patch available now\nPlayStation: Patch available now\nXBOX: Patch available now\nEpic Games Store: Patch available now\nMac App Store: Patch available at a later time (in-progress)\n\n## Patch Details\n\n- Fixed an issue where the game would occasionally crash.\n- Fixed an issue where the shotgun sound effects sounded unnatural.\n\n## Known Issues\n\n- For known issues, please check the notice below:\n  - [[Crimson Desert Known Issues]](https://crimsondesert.pearlabyss.com/News/Notice/Detail?_boardNo=68)\nTemplate Start\nTemplate End\nTemplate BTN - Big Parchment Start [![](https://s1.pearlcdn.com/cd/brand/contents_cd/img/main/btn_main.png)Report an Issue](https://pearlabyss.info/crimsondesertreport)\nTemplate BTN - Big Parchment End\nWe are truly rooting for the journey that awaits you in Pywel.\nThank you!"
+},
+{
+"lang": "en-US",
+"no": 169,
+"cat": "공지사항",
+"title": "Crimson Desert Wins “Best Community Support” at The Game Awards",
+"utc": "2026-12-11T06:00:00Z",
+"body": "![](https://s1.pearlcdn.com/cd/brand/board/2026/12/11/ae34237c00720261211054821018.png)\nCrimson Desert has won the **Best Community Support** award at **The Game Awards**.\nOf all the awards, this one is especially meaningful to us.\nWe couldn’t have done it without the Greymanes who have shared their feedback, supported us along the way, and voted for us.\nThank you to all the Greymanes who have been part of this journey with us!"
+},
+{
+"lang": "en-US",
 "no": 167,
 "cat": "업데이트",
 "title": "Patch Notes Version 2.07.00",

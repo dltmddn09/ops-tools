@@ -7,6 +7,22 @@
 "posts": [
 {
 "lang": "ja-JP",
+"no": 168,
+"cat": "업데이트",
+"title": "パッチノート Ver. 2.07.01 (全プラットフォーム向け緊急修正)",
+"utc": "2026-12-11T08:40:00Z",
+"body": "灰色たてがみの皆さま、こんにちは。「紅の砂漠」運営チームです。\nパッチノートVer.2.07.01パッチ内容についてご案内いたします。\n\n## アップデート日程\n\nパッチ内容は現在、全プラットフォームに適用中です。\n各プラットフォームのパッチ状況については、以下のアップデート項目をご確認ください。\n\n### アップデート\n\nSteam (PC): パッチ適用完了\nSteam (Mac): パッチ適用完了\nPlayStation: パッチ適用完了\nXBOX: パッチ適用完了\nEpic Games Store: パッチ適用完了\nMac App Store: パッチ適用予定 (対応中)\n\n## パッチの詳細内容\n\n- まれにクラッシュが発生する不具合を修正しました。\n- ショットガンの効果音が不自然に聞こえる不具合を修正しました。\n\n## 既知の不具合\n\n- 現在確認されている問題については、下記リンクよりご確認いただけます。.\n  - [[既知の不具合を見る]](https://crimsondesert.pearlabyss.com/News/Notice/Detail?_boardNo=68)\nTemplate Start\nTemplate End\nTemplate BTN - Big Parchment Start [![](https://s1.pearlcdn.com/cd/brand/contents_cd/img/main/btn_main.png)不具合報告](https://pearlabyss.info/crimsondesertreport)\nTemplate BTN - Big Parchment End\nファイウェル大陸での皆さまの旅を、心より応援しております。"
+},
+{
+"lang": "ja-JP",
+"no": 169,
+"cat": "공지사항",
+"title": "「紅の砂漠」、The Game Awards 2026「Best Community Support」を受賞",
+"utc": "2026-12-11T06:00:00Z",
+"body": "![](https://s1.pearlcdn.com/cd/brand/board/2026/12/11/ae34237c00720261211054821018.png)\n「紅の砂漠」が「**Best Community Support**」部門を受賞しました。\n数ある賞の中でも、この賞は私たちにとって特別な意味を持つものです。\nご意見をお寄せいただき、投票してくださった灰色たてがみの皆さまのおかげで、この賞をいただくことができました。\nいつも「紅の砂漠」を応援してくださる灰色たてがみの皆さま、本当にありがとうございます！"
+},
+{
+"lang": "ja-JP",
 "no": 167,
 "cat": "업데이트",
 "title": "パッチノート Ver.2.07.00",

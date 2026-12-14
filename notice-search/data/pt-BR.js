@@ -7,6 +7,22 @@
 "posts": [
 {
 "lang": "pt-BR",
+"no": 168,
+"cat": "업데이트",
+"title": "Notas de Atualização – Versão 2.07.01 (Hotfix para todas as plataformas)",
+"utc": "2026-12-11T08:40:00Z",
+"body": "Olá, Jubas Cinzentas. Aqui é a equipe de Crimson Desert.\nConfira abaixo os detalhes das alterações aplicadas no Patch 2.07.01.\n\n## Cronograma de Atualização\n\nO patch está sendo implementado em todas as plataformas.\nConsulte a seção de Atualizações abaixo para ver o status do patch em cada plataforma.\n\n### Atualização\n\nSteam (PC) : Atualização disponível\nSteam (Mac) : Atualização disponível\nPlayStation : Atualização disponível\nXBOX : Atualização disponível\nEpic Games Store : Atualização disponível\nMac App Store : Atualização estará disponível posteriormente (em andamento)\n\n## Detalhes da Atualização\n\n- Foi corrigido um problema que provocava crashes intermitentes.\n- Foi corrigido um problema em que o efeito sonoro da espingarda soava estranho.\n\n## Problemas Conhecidos\n\n- Você pode conferir os problemas conhecidos no link abaixo.\n  - [[Verificar problemas conhecidos]](https://crimsondesert.pearlabyss.com/News/Notice/Detail?_boardNo=68)\nTemplate Start\nTemplate End\nTemplate BTN - Big Parchment Start [![](https://s1.pearlcdn.com/cd/brand/contents_cd/img/main/btn_main.png)Reportar Erros](https://pearlabyss.info/crimsondesertreport)\nTemplate BTN - Big Parchment End\nDesejamos o melhor na sua jornada pelo continente de Pywel.\nMuito obrigado."
+},
+{
+"lang": "pt-BR",
+"no": 169,
+"cat": "공지사항",
+"title": "Crimson Desert vence o prêmio de Best Community Support no The Game Awards",
+"utc": "2026-12-11T06:00:00Z",
+"body": "![](https://s1.pearlcdn.com/cd/brand/board/2026/12/11/ae34237c00720261211054821018.png)\nCrimson Desert venceu o prêmio **Best Community Support** no **The Game Awards**.\nDe todos os prêmios, este é especialmente significativo para nós.\nNão teríamos conseguido sem os Jubas Cinzentas, que compartilharam seus feedbacks, nos apoiaram ao longo do caminho e votaram em nós.\nObrigado a todos os Jubas Cinzentas que fazem parte desta jornada conosco!"
+},
+{
+"lang": "pt-BR",
 "no": 167,
 "cat": "업데이트",
 "title": "Notas de Atualização 2.07.00",

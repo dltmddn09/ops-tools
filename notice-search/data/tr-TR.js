@@ -7,6 +7,22 @@
 "posts": [
 {
 "lang": "tr-TR",
+"no": 168,
+"cat": "업데이트",
+"title": "Yama Notları - Versiyon 2.07.01 (Bütün Platformlar Hotfix)",
+"utc": "2026-12-11T08:40:00Z",
+"body": "Crimson Desert ekibinden merhaba, Gri Yeleliler.\n2.07.01 yama notlarını sizlerle paylaşıyoruz.\n\n## Güncelleme Takvimi\n\nYama şu anda tüm platformlarda uygulanmaktadır.\nHer bir platformdaki yama durumunu aşağıdaki güncellemeler bölümünden inceleyebilirsiniz.\n\n### Güncelleme\n\nSteam (PC): Yama Uygulandı\nSteam (Mac): Yama Uygulandı\nPlayStation: Yama Uygulandı\nXBOX: Yama Uygulandı\nEpic Games Store: Yama Uygulandı\nMac App Store: Yama Uygulanacaktır (Devam Ediyor)\n\n## Yama Detayları\n\n- Zaman zaman yaşanan çökme sorunu giderildi.\n- Pompalı tüfek ses efektlerinin tuhaf duyulması sorunu giderildi.\n\n## Bilinen Sorunlar\n\n- Bilinen Sorunları aşağıdaki bağlantı üzerinden kontrol edebilirsiniz.\n  - [[Bilinen Sorunlara Göz At]](https://crimsondesert.pearlabyss.com/News/Notice/Detail?_boardNo=68)\nTemplate Start\nTemplate End\nTemplate BTN - Big Parchment Start [![](https://s1.pearlcdn.com/cd/brand/contents_cd/img/main/btn_main.png)Sorun Bildir](https://pearlabyss.info/crimsondesertreport)\nTemplate BTN - Big Parchment End\nPywel Kıtası'nda çıkacağınız yolculukta sizlere içtenlikle başarılar dileriz.\nTeşekkür ederiz."
+},
+{
+"lang": "tr-TR",
+"no": 169,
+"cat": "공지사항",
+"title": "Crimson Desert, The Game Awards 2026'da \"En İyi Topluluk Desteği\" Ödülünü Kazandı",
+"utc": "2026-12-11T06:00:00Z",
+"body": "![](https://s1.pearlcdn.com/cd/brand/board/2026/12/11/ae34237c00720261211054821018.png)\nCrimson Desert, \"En İyi Topluluk Desteği (**Best Community Support**)\" kategorisinde ödüle layık görüldü.\nPek çok ödül arasında bu ödülün bizim için ayrı bir anlamı var.\nBu başarı, görüşlerini bizimle paylaşan ve oylarıyla destek veren siz değerli Gri Yeleliler sayesinde mümkün oldu.\nCrimson Desert'ın yanında olan tüm Gri Yeleliler, teşekkür ederiz!"
+},
+{
+"lang": "tr-TR",
 "no": 167,
 "cat": "업데이트",
 "title": "Yama Notları - Versiyon 2.07.00",

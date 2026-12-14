@@ -7,6 +7,22 @@
 "posts": [
 {
 "lang": "it-IT",
+"no": 168,
+"cat": "업데이트",
+"title": "Note della Patch, Versione 2.07.01 (Hotfix per tutte le piattaforme)",
+"utc": "2026-12-11T08:40:00Z",
+"body": "Compagni Mantogrigio,\ndi seguito trovate le correzioni e i miglioramenti introdotti con questa patch.\n\n## Programma dell'aggiornamento\n\nLa patch è in fase di distribuzione su tutte le piattaforme.\nPer i dettagli sullo stato dell'aggiornamento per ogni singola piattaforma, consultare la sezione sottostante.\n\n### Aggiornamento\n\nSteam (PC): La patch è disponibile ora\nSteam (Mac): La patch è disponibile ora\nPlayStation: La patch è disponibile ora\nXBOX: La patch è disponibile ora\nEpic Games Store: La patch è disponibile ora\nMac App Store: La patch sarà disponibile a breve (in corso)\n\n## Note della patch\n\n- Risolto un problema che occasionalmente causava arresti anomali del gioco.\n- Risolto un problema per cui gli effetti sonori del fucile a pompa risultavano innaturali.\n\n## Problemi noti\n\n- Potete consultare l'elenco dei problemi noti al link riportato in basso\n  - [[Date un'occhiata ai problemi noti]](https://crimsondesert.pearlabyss.com/News/Notice/Detail?_boardNo=68)\nTemplate Start\nTemplate End\nTemplate BTN - Big Parchment Start [![](https://s1.pearlcdn.com/cd/brand/contents_cd/img/main/btn_main.png)Segnala un errore](https://pearlabyss.info/crimsondesertreport)\nTemplate BTN - Big Parchment End\nVi auguriamo il meglio per il vostro viaggio nel continente di Pywel.\nTi ringraziamo."
+},
+{
+"lang": "it-IT",
+"no": 169,
+"cat": "공지사항",
+"title": "Crimson Desert vince il premio «Best Community Support» ai The Game Awards",
+"utc": "2026-12-11T06:00:00Z",
+"body": "![](https://s1.pearlcdn.com/cd/brand/board/2026/12/11/ae34237c00720261211054821018.png)\nCrimson Desert ha vinto il premio **Best Community Support** ai **The Game Awards**.\nTra tutti i riconoscimenti, questo ha per noi un significato davvero speciale.\nNon avremmo potuto raggiungere questo traguardo senza i Mantogrigio che hanno condiviso con noi i loro pareri, ci hanno sostenuto durante il percorso e hanno votato per noi.\nGrazie a tutti i Mantogrigio che hanno fatto parte di questo viaggio insieme a noi!"
+},
+{
+"lang": "it-IT",
 "no": 167,
 "cat": "업데이트",
 "title": "Note della Patch, Versione 2.07.00",

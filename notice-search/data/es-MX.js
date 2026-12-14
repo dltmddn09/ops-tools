@@ -7,6 +7,22 @@
 "posts": [
 {
 "lang": "es-MX",
+"no": 168,
+"cat": "업데이트",
+"title": "Notas del Parche Versión 2.07.01 (Hotfix para todas las plataformas)",
+"utc": "2026-12-11T08:40:00Z",
+"body": "Saludos, Melenas Grises. Somos el equipo de Cimson Desert.\nLes presentamos los detalles del parche 2.07.01.\n\n## Cronograma de la actualización\n\nEl parche ya se está implementando en todas las plataformas.\nConsulta la sección de actualizaciones a continuación para ver el estado del parche.\n\n### Actualización\n\nSteam (PC): Aplicación del parche completa\nSteam (Mac): Aplicación del parche completa\nPlayStation: Aplicación del parche completa\nXBOX: Aplicación del parche completa\nEpic Games Store: Aplicación del parche completa\nMac App Store: Aplicación del parche prevista (en progreso)\n\n## Detalles del parche\n\n- El error que provocaba cierres inesperados de vez en cuando fue modificado.\n- El error por el que los efectos de sonido de la escopeta sonaban raros fue modificado.\n\n## Problemas conocidos\n\n- Puedes consultar los problemas conocidos en el enlace de abajo.\n  - [[Ver problemas conocidos](https://crimsondesert.pearlabyss.com/News/Notice/Detail?_boardNo=68)]\nTemplate Start\nTemplate End\nTemplate BTN - Big Parchment Start [![](https://s1.pearlcdn.com/cd/brand/contents_cd/img/main/btn_main.png)Reportar errores](https://pearlabyss.info/crimsondesertreport)\nTemplate BTN - Big Parchment End\nTe deseamos lo mejor en el viaje que emprenderás en el Continente de Pywel.\nMuchas gracias."
+},
+{
+"lang": "es-MX",
+"no": 169,
+"cat": "공지사항",
+"title": "Crimson Desert gana el premio a la «Mejor apoyo a la comunidad» en The Game Awards 2026",
+"utc": "2026-12-11T06:00:00Z",
+"body": "![](https://s1.pearlcdn.com/cd/brand/board/2026/12/11/ae34237c00720261211054821018.png)\nCrimson Desert ganó el premio al «Mejor apoyo a la comunidad» en **The Game Awards**.\nEntre todos los premios, este tiene un significado especial para nosotros.\nNo lo habríamos logrado sin los Melenas Grises, que compartieron sus comentarios, nos apoyaron durante todo el camino y votaron por nosotros.\n¡Gracias a todos los Melenas Grises por acompañarnos en este viaje!"
+},
+{
+"lang": "es-MX",
 "no": 167,
 "cat": "업데이트",
 "title": "Versión de Nota de Parche 2.07.00",

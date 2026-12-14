@@ -7,6 +7,22 @@
 "posts": [
 {
 "lang": "ko-KR",
+"no": 168,
+"cat": "업데이트",
+"title": "패치 노트 버전 2.07.01 (전 플랫폼 핫픽스)",
+"utc": "2026-12-11T08:40:00Z",
+"body": "안녕하세요 회색갈기 여러분. 붉은사막입니다.\n2.07.01 패치 사항을 안내해드립니다.\n\n## 업데이트 일정\n\n패치가 전 플랫폼에 적용되고 있습니다.\n각 플랫폼별 패치 현황은 아래 업데이트 항목을 참고해 주시기 바랍니다.\n\n### 업데이트\n\nSteam (PC) : 패치 적용 완료\nSteam (Mac) : 패치 적용 완료\n플레이스테이션 : 패치 적용 완료\nXBOX : 패치 적용 완료\nEpic Games Store : 패치 적용 완료\nMac App Store : 패치 적용 예정 (진행 중)\n\n## 패치 상세 내역\n\n- 간헐적으로 크래시가 발생하던 현상이 수정되었습니다.\n- 산탄총 효과음이 어색하게 들리던 현상이 수정되었습니다.\n\n## 알려진 문제점\n\n- 알려진 문제점은 아래 링크에서 확인하실 수 있습니다.\n  - [[알려진 문제점 확인하기]](https://crimsondesert.pearlabyss.com/News/Notice/Detail?_boardNo=68)\nTemplate Start\nTemplate End\nTemplate BTN - Big Parchment Start [![](https://s1.pearlcdn.com/cd/brand/contents_cd/img/main/btn_main.png)오류 제보하기](https://pearlabyss.info/crimsondesertreport)\nTemplate BTN - Big Parchment End\n파이웰 대륙에서 펼쳐질 여러분의 여정을 진심으로 응원합니다.\n감사합니다."
+},
+{
+"lang": "ko-KR",
+"no": 169,
+"cat": "공지사항",
+"title": "붉은사막, The Game Awards 2026 “베스트 커뮤니티 서포트” 수상",
+"utc": "2026-12-11T06:00:00Z",
+"body": "![](https://s1.pearlcdn.com/cd/brand/board/2026/12/11/ae34237c00720261211054821018.png)\n붉은사막이 The Game Awards 2026에서 \"베스트 커뮤니티 서포트(**Best Community Support**)\" 부문을 수상하였습니다.\n여러 상 가운데서도 이 상은 저희에게 특히 뜻깊습니다.\n의견을 보내주시고 투표로 힘을 보태주신 회색갈기 여러분이 있어 가능했습니다.\n붉은사막과 함께해 주신 모든 회색갈기 여러분, 감사합니다!"
+},
+{
+"lang": "ko-KR",
 "no": 167,
 "cat": "업데이트",
 "title": "패치노트 2.07.00",

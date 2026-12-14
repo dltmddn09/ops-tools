@@ -7,6 +7,22 @@
 "posts": [
 {
 "lang": "zh-CN",
+"no": 168,
+"cat": "업데이트",
+"title": "更新笔记说明 版本 2.07.01 (全平台更新补丁)",
+"utc": "2026-12-11T08:40:00Z",
+"body": "各位灰鬃，你们好。\n以下是2.07.01版本更新说明。\n\n## 更新日程\n\n本次更新将应用于所有平台，具体各平台的上线时间请参考下方的更新内容。\n\n### 更新\n\nSteam (PC): 已更新\nSteam (Mac): 已更新\nPlayStation: 已更新\nXBOX: 已更新\nEpic Games Store: 已更新\nMac App Store: 预计更新(进行中)\n\n## 更新内容\n\n- 修复了偶尔发生闪退的问题。\n- 修复了霰弹枪音效听起来不自然的问题。\n\n## 已知问题\n\n- 已知问题可通过下方链接进行确认。\n  - [[查看已知问题]](https://crimsondesert.pearlabyss.com/News/Notice/Detail?_boardNo=68)\nTemplate End\nTemplate BTN - Big Parchment Start [![](https://s1.pearlcdn.com/cd/brand/contents_cd/img/main/btn_main.png)错误反馈](https://pearlabyss.info/crimsondesertreport)\nTemplate BTN - Big Parchment End\n衷心祝愿各位在帕卫尔大陆的旅程一切顺利。\n感谢各位灰鬃一路同行。"
+},
+{
+"lang": "zh-CN",
+"no": 169,
+"cat": "공지사항",
+"title": "《红色沙漠》荣获The Game Awards 2026“最佳社区支持”奖项",
+"utc": "2026-12-11T06:00:00Z",
+"body": "![](https://s1.pearlcdn.com/cd/brand/board/2026/12/11/ae34237c00720261211054821018.png)\n《红色沙漠》荣获了\"最佳社区支持\"奖项。\n在众多奖项之中，这个奖项对我们而言意义非凡。\n因为各位灰鬃提供的意见和通过投票给予我们的力量，这一切才成为可能。\n感谢所有与红色沙漠同行的灰鬃！"
+},
+{
+"lang": "zh-CN",
 "no": 167,
 "cat": "업데이트",
 "title": "更新笔记版本 2.07.00",

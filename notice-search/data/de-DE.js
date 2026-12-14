@@ -7,6 +7,22 @@
 "posts": [
 {
 "lang": "de-DE",
+"no": 168,
+"cat": "업데이트",
+"title": "Patch-Notizen Version 2.07.01 (Hotfix für alle Plattformen)",
+"utc": "2026-12-11T08:40:00Z",
+"body": "Werte Graumähnen, hier ist das Team von Crimson Desert.\nWir möchten euch über die Details zum Patch 2.07.01 informieren.\n\n## Update-Zeitplan\n\nDer Patch wird derzeit auf allen Plattformen veröffentlicht.\nDen aktuellen Zustand für die jeweilige Plattform könnt ihr den unten aufgeführten Update-Details entnehmen.\n\n### Update\n\nSteam (PC): Patch jetzt verfügbar\nSteam (Mac): Patch jetzt verfügbar\nPlayStation: Patch jetzt verfügbar\nXBOX: Patch jetzt verfügbar\nEpic Games Store: Patch jetzt verfügbar\nMac App Store: Patch wird derzeit vorbereitet\n\n## Patch-Details\n\n- Es wurde ein Problem behoben, bei dem das Spiel gelegentlich abstürzte.\n- Es wurde ein Problem behoben, bei dem die Soundeffekte der Schrotflinte unnatürlich klangen.\n\n### Bekannte Probleme\n\n- Bekannte Probleme könnt ihr über den untenstehenden Link einsehen.\n  - [[Direkt hin]](https://crimsondesert.pearlabyss.com/News/Notice/Detail?_boardNo=68)\nTemplate Start\nTemplate End\nTemplate BTN - Big Parchment Start [![](https://s1.pearlcdn.com/cd/brand/contents_cd/img/main/btn_main.png)Fehler melden](https://pearlabyss.info/crimsondesertreport)\nTemplate BTN - Big Parchment End\nWir wünschen euch viel Erfolg bei eurer Reise über den Kontinent von Pywel.\nVielen Dank."
+},
+{
+"lang": "de-DE",
+"no": 169,
+"cat": "공지사항",
+"title": "Crimson Desert gewinnt bei den Game Awards 2026 „Best Community Support“",
+"utc": "2026-12-11T06:00:00Z",
+"body": "![](https://s1.pearlcdn.com/cd/brand/board/2026/12/11/ae34237c00720261211054821018.png)\nCrimson Desert wurde bei den Game Awards 2026 mit dem Preis „**Best Community Support**“ ausgezeichnet.\nDiese Auszeichnung bedeutet uns besonders viel.\nMöglich war das nur dank euch, liebe Graumähnen, die ihr uns euer Feedback geschickt und uns mit euren Stimmen unterstützt habt.\nVielen Dank an alle Graumähnen, die uns auf dieser Reise begleitet haben!"
+},
+{
+"lang": "de-DE",
 "no": 167,
 "cat": "업데이트",
 "title": "Patch-Notizen: Version 2.07.00",

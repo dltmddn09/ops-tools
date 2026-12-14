@@ -7,6 +7,22 @@
 "posts": [
 {
 "lang": "zh-TW",
+"no": 168,
+"cat": "업데이트",
+"title": "更新說明：版本 2.07.01 (全平台熱更新)",
+"utc": "2026-12-11T08:40:00Z",
+"body": "各位灰鬃，你們好。\n以下是2.07.01版本的更新說明。\n\n## 更新時程\n\n本次更新將套用至所有平台，實際上線時間請參考下方更新內容說明。\n\n### 更新\n\nSteam (PC): 已更新\nSteam (Mac): 已更新\nPlayStation: 已更新\nXBOX: 已更新\nEpic Games Store: 已更新\nMac App Store: 預計更新(進行中)\n\n## 更新內容\n\n- 修正了偶爾會發生閃退的問題。\n- 修正了霰彈槍音效聽起來不自然的問題。\n\n## 已知問題\n\n- 已知問題可透過下方連結進行確認。\n  - [[確認已知問題](https://crimsondesert.pearlabyss.com/News/Notice/Detail?_boardNo=68)]\nTemplate End\nTemplate BTN - Big Parchment Start [![](https://s1.pearlcdn.com/cd/brand/contents_cd/img/main/btn_main.png)問題回報](https://pearlabyss.info/crimsondesertreport)\nTemplate BTN - Big Parchment End\n衷心祝願各位在帕衛爾大陸的旅程一切順利。\n感謝各位灰鬃一路同行。"
+},
+{
+"lang": "zh-TW",
+"no": 169,
+"cat": "공지사항",
+"title": "『赤血沙漠』榮獲 The Game Awards 2026『最佳社群支援』獎項",
+"utc": "2026-12-11T06:00:00Z",
+"body": "![](https://s1.pearlcdn.com/cd/brand/board/2026/12/11/ae34237c00720261211054821018.png)\n「赤血沙漠」榮獲了「最佳社群支援」獎項。\n在眾多獎項之中，這個獎項對我們而言格外有意義。\n多虧各位灰鬃提供意見並透過投票給予支持，這一切才成為可能。\n感謝所有與赤血沙漠同行的灰鬃！"
+},
+{
+"lang": "zh-TW",
 "no": 167,
 "cat": "업데이트",
 "title": "更新筆記 版本 2.07.00",

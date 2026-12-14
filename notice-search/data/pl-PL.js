@@ -7,6 +7,22 @@
 "posts": [
 {
 "lang": "pl-PL",
+"no": 168,
+"cat": "업데이트",
+"title": "Aktualizacja 2.07.01 - Lista zmian (Hotfix dla wszystkich platform)",
+"utc": "2026-12-11T08:40:00Z",
+"body": "Witajcie, Szarogrzywi.\nPoniżej przedstawiamy listę najważniejszych zmian i ulepszeń w aktualizacji 2.07.01.\n\n## Harmonogram aktualizacji\n\nAktualizacja jest wdrażana na wszystkich platformach.\nSzczegółowe informacje o stanie aktualizacji dla każdej platformy znajdują się w sekcji poniżej.\n\n### Aktualizacja\n\nSteam (PC): Aktualizacja dostępna.\nSteam (Mac): Aktualizacja dostępna.\nPlayStation: Aktualizacja dostępna.\nXBOX: Aktualizacja dostępna.\nEpic Games Store: Aktualizacja dostępna.\nMac App Store: Aktualizacja w przygotowaniu.\n\n## Lista zmian\n\n- Naprawiono problem, w którym gra zawieszała się w niektórych sytuacjach.\n- Naprawiono problem, w którym efekty dźwiękowe strzelby brzmiały nienaturalnie.\n\n## Znane problemy\n\n- Pod poniższym linkiem można sprawdzić listę problemów, które obecnie weryfikujemy.\n  - [[Znane problemy]](https://crimsondesert.pearlabyss.com/News/Notice/Detail?_boardNo=68)\nTemplate Start\nTemplate End --</span></div><div><p style=\"text-align: center;\"><br /><span style=\"font-size: 20px;\"><!-- Template BTN - Big Parchment Start [![](https://s1.pearlcdn.com/cd/brand/contents_cd/img/main/btn_main.png)Zgłoś problem](https://pearlabyss.info/crimsondesertreport)\nTemplate BTN - Big Parchment End\nŻyczymy Wam wspaniałych przygód podczas podróży po Pywel.\nDziękujemy!"
+},
+{
+"lang": "pl-PL",
+"no": 169,
+"cat": "공지사항",
+"title": "Crimson Desert z nagrodą „Best Community Support” na The Game Awards",
+"utc": "2026-12-11T06:00:00Z",
+"body": "![](https://s1.pearlcdn.com/cd/brand/board/2026/12/11/ae34237c00720261211054821018.png)\nCrimson Desert zdobył nagrodę w kategorii „**Best Community Support**” na **The Game Awards**!\nSpośród wszystkich dotychczasowych wyróżnień to ma dla nas szczególne znaczenie.\nNie byłoby możliwe bez Was, Szarogrzywi. Dziękujemy, że dzieliliście się z nami opiniami, wspieraliście nas przez cały ten czas i oddawaliście na nas swoje głosy.\nDziękujemy wszystkim Szarogrzywym, którzy są z nami!"
+},
+{
+"lang": "pl-PL",
 "no": 167,
 "cat": "업데이트",
 "title": "Aktualizacja 2.07.00 - Lista zmian",

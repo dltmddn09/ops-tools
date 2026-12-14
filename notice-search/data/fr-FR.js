@@ -7,6 +7,22 @@
 "posts": [
 {
 "lang": "fr-FR",
+"no": 168,
+"cat": "업데이트",
+"title": "Notes de patch – Version 2.07.01 (Hotfix pour toutes les plateformes)",
+"utc": "2026-12-11T08:40:00Z",
+"body": "Bonjour, Crinières Grises. Ici l'équipe de Crimson Desert.\nVoici les détails du patch 2.07.01.\n\n## Calendrier de mise à jour\n\nLe patch est en cours d'application sur toutes les plateformes.\nVeuillez vous référer à la section Mise à jour ci-dessous pour connaître l'état du patch sur chaque plateforme.\n\n### Mise à jour\n\nSteam (PC) : Mise à jour disponible maintenant\nSteam (Mac) : Mise à jour disponible maintenant\nPlayStation : Mise à jour disponible maintenant\nXBOX : Mise à jour disponible maintenant\nEpic Games Store : Mise à jour disponible maintenant\nMac App Store : Mise à jour disponible ultérieurement (en cours)\n\n## Détails du patch\n\n- Correction de l'erreur où le jeu plantait parfois.\n- Correction de l'erreur où les effets sonores du fusil à pompe étaient peu naturels.\n\n## Problèmes connus\n\n- Vous pouvez consulter la liste des problèmes connus via le lien ci-dessous.\n  - [[Consulter les problèmes connus]](https://crimsondesert.pearlabyss.com/News/Notice/Detail?_boardNo=68)\nTemplate Start\nTemplate End\nTemplate BTN - Big Parchment Start [![](https://s1.pearlcdn.com/cd/brand/contents_cd/img/main/btn_main.png)Signaler un bug](https://pearlabyss.info/crimsondesertreport)\nTemplate BTN - Big Parchment End\nNous vous souhaitons de tout notre cœur une excellente aventure sur le continent de Pywel.\nMerci à vous."
+},
+{
+"lang": "fr-FR",
+"no": 169,
+"cat": "공지사항",
+"title": "Crimson Desert remporte le prix “Meilleur lien avec sa communauté” aux TGA",
+"utc": "2026-12-11T06:00:00Z",
+"body": "![](https://s1.pearlcdn.com/cd/brand/board/2026/12/11/ae34237c00720261211054821018.png)\nCrimson Desert a remporté la catégorie \"Meilleur lien avec sa communauté (**Best Community Support**)\" aux Game Awards 2026.\nParmi toutes nos récompenses, celle-ci nous tient particulièrement à cœur.\nRien de tout cela n'aurait été possible sans vous, chers Crinières Grises, qui nous avez fait part de vos retours et soutenus par vos votes.\nMerci à tous les Crinières Grises qui nous accompagnent dans cette aventure !"
+},
+{
+"lang": "fr-FR",
 "no": 167,
 "cat": "업데이트",
 "title": "Notes de patch version 2.07.00",
